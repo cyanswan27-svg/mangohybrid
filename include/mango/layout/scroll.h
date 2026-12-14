@@ -50,6 +50,7 @@ void scroller_arrange_stack_vertical_node(struct ScrollerStackNode *head,
 										  struct wlr_box geometry,
 										  int32_t gappih);
 void scroller(Monitor *m);
+void hybrid(Monitor *m);
 void vertical_scroller(Monitor *m);
 bool scroller_remove_client_in_tag(Monitor *m, uint32_t tag, Client *c);
 bool scroller_replace_client_in_tag(Monitor *m, uint32_t tag, Client *old,

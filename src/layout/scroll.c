@@ -28,35 +28,66 @@ struct ScrollerStackNode *find_scroller_node(struct TagScrollerState *st,
 }
 
 static struct ScrollerStackNode *
+static struct ScrollerStackNode *
+find_scroller_stack_head(struct TagScrollerState *st, Client *c) {
 find_scroller_stack_head(struct TagScrollerState *st, Client *c) {
 	struct ScrollerStackNode *node = find_scroller_node(st, c);
+	struct ScrollerStackNode *node = find_scroller_node(st, c);
+	if (!node)
 	if (!node)
 		return NULL;
+		return NULL;
+	while (node->prev_in_stack)
 	while (node->prev_in_stack)
 		node = node->prev_in_stack;
+		node = node->prev_in_stack;
+	return node;
 	return node;
 }
+}
+
 
 static struct ScrollerStackNode *
+static struct ScrollerStackNode *
+find_scroller_focus_root(Monitor *m, struct TagScrollerState *st) {
 find_scroller_focus_root(Monitor *m, struct TagScrollerState *st) {
 	struct ScrollerStackNode *root = NULL;
+	struct ScrollerStackNode *root = NULL;
+
 
 	if (m->sel && ISSCROLLTILED(m->sel)) {
+	if (m->sel && ISSCROLLTILED(m->sel)) {
+		root = find_scroller_stack_head(st, m->sel);
 		root = find_scroller_stack_head(st, m->sel);
 		if (root)
-			return root;
-	}
-
-	if (m->sel) {
-		root = find_scroller_stack_head(st, center_tiled_select(m));
 		if (root)
 			return root;
+			return root;
+	}
 	}
 
+
+	if (m->sel) {
+	if (m->sel) {
+		root = find_scroller_stack_head(st, center_tiled_select(m));
+		root = find_scroller_stack_head(st, center_tiled_select(m));
+		if (root)
+		if (root)
+			return root;
+			return root;
+	}
+	}
+
+
+	if (m->prevsel && ISSCROLLTILED(m->prevsel))
 	if (m->prevsel && ISSCROLLTILED(m->prevsel))
 		root = find_scroller_stack_head(st, m->prevsel);
+		root = find_scroller_stack_head(st, m->prevsel);
+
 
 	return root;
+	return root;
+}
 }
 
 /* Creates a new node and inserts it into the tag state all list. */

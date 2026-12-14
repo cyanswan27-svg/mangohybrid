@@ -1404,6 +1404,7 @@ Layout layouts[] = {
 	{"DW", dwindle, "dwindle", DWINDLE},
 	{"F", fair, "fair", FAIR},
 	{"VF", vertical_fair, "vertical_fair", VERTICAL_FAIR},
+    {"H", hybrid, "hybrid", HYBRID},
 };
 
 bool special_handle_empty_view(Monitor *m, bool from_view) {

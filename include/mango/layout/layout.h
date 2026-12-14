@@ -24,7 +24,8 @@ extern Layout overviewlayout;
 enum {
 	TILE,
 	SCROLLER,
-	GRID,
+	HYBRID,
+    GRID,
 	MONOCLE,
 	DECK,
 	CENTER_TILE,
