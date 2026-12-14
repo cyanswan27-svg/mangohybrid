@@ -111,7 +111,7 @@ mango_sources = files(run_command(find, 'src', '-name', '*.c', check: true).stdo
 
 mango_inc = include_directories('.', 'include')
 
-executable('mango',
+executable('mangohybrid',
   mango_sources,
 
   wayland_sources,

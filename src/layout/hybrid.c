@@ -150,7 +150,7 @@ void hybrid(Monitor *m) {
 
 		scroller_arrange_stack_node(heads[0], left_box, cur_gappiv);
 		scroller_arrange_stack_node(heads[1], right_box, cur_gappiv);
-	} else if (n_heads == 3) {
+	} else if (n_heads%2 > 0) {
 		int32_t half_w = (m->w.width - 2 * cur_gappoh - cur_gappih) / 2;
 		int32_t full_h = m->w.height - 2 * cur_gappov;
 		int32_t half_h = (full_h - cur_gappiv) / 2;
@@ -179,7 +179,7 @@ void hybrid(Monitor *m) {
 		scroller_arrange_stack_node(heads[0], w1_box, cur_gappiv);
 		scroller_arrange_stack_node(heads[1], w2_box, cur_gappiv);
 		scroller_arrange_stack_node(heads[2], w3_box, cur_gappiv);
-	} else if (n_heads == 4) {
+	} else if (n_heads%2 == 0) {
 		int32_t half_w = (m->w.width - 2 * cur_gappoh - cur_gappih) / 2;
 		int32_t full_h = m->w.height - 2 * cur_gappov;
 		int32_t half_h = (full_h - cur_gappiv) / 2;
@@ -251,12 +251,6 @@ void hybrid(Monitor *m) {
 			scroller_arrange_stack_node(heads[i], box, cur_gappiv);
 		}
 	}
-
-	
-
-
-
-
 	sync_scroller_state_to_clients(m, tag);
 	free(heads);
 }
